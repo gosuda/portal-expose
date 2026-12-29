@@ -8,6 +8,8 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
 )
 
+const otherFinalizer = "other-finalizer"
+
 // MockObject is a simple struct that implements client.Object for testing
 type MockObject struct {
 	metav1.TypeMeta   `json:",inline"`
@@ -32,15 +34,15 @@ func TestRemoveFinalizer(t *testing.T) {
 	}{
 		{
 			name:           "Remove existing finalizer",
-			initial:        []string{finalizer, "other-finalizer"},
+			initial:        []string{finalizer, otherFinalizer},
 			wantRemoved:    true,
-			wantFinalizers: []string{"other-finalizer"},
+			wantFinalizers: []string{otherFinalizer},
 		},
 		{
 			name:           "Remove non-existent finalizer",
-			initial:        []string{"other-finalizer"},
+			initial:        []string{otherFinalizer},
 			wantRemoved:    false,
-			wantFinalizers: []string{"other-finalizer"},
+			wantFinalizers: []string{otherFinalizer},
 		},
 		{
 			name:           "Remove from empty list",
@@ -88,9 +90,9 @@ func TestAddFinalizer(t *testing.T) {
 	}{
 		{
 			name:           "Add new finalizer",
-			initial:        []string{"other-finalizer"},
+			initial:        []string{otherFinalizer},
 			wantAdded:      true,
-			wantFinalizers: []string{"other-finalizer", finalizer},
+			wantFinalizers: []string{otherFinalizer, finalizer},
 		},
 		{
 			name:           "Add existing finalizer",

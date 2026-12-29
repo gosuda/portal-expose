@@ -38,7 +38,7 @@ var _ = Describe("TunnelClass Controller", func() {
 
 		typeNamespacedName := types.NamespacedName{
 			Name:      resourceName,
-			Namespace: "default", // TODO(user):Modify as needed
+			Namespace: testNamespace, // TODO(user):Modify as needed
 		}
 		tunnelclass := &portalv1alpha1.TunnelClass{}
 
@@ -49,7 +49,7 @@ var _ = Describe("TunnelClass Controller", func() {
 				resource := &portalv1alpha1.TunnelClass{
 					ObjectMeta: metav1.ObjectMeta{
 						Name:      resourceName,
-						Namespace: "default",
+						Namespace: testNamespace,
 					},
 					Spec: portalv1alpha1.TunnelClassSpec{
 						Replicas: 1,

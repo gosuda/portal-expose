@@ -47,12 +47,13 @@ func BuildDeployment(portalExpose *portalv1alpha1.PortalExpose, tunnelClass *por
 
 	// Container args matching portal-tunnel command:
 	// bin/portal-tunnel expose --relay <url> [--relay <url> ...] --host localhost --port 8080 --name <service>
-	args := []string{
+	args := make([]string, 0, 7+2*len(portalExpose.Spec.Relay.Targets))
+	args = append(args,
 		"expose",
 		"--name", portalExpose.Spec.App.Name,
 		"--host", fmt.Sprintf("%s.%s.svc.cluster.local", portalExpose.Spec.App.Service.Name, portalExpose.Namespace),
 		"--port", fmt.Sprintf("%d", portalExpose.Spec.App.Service.Port),
-	}
+	)
 	// Add all relay URLs
 	for _, target := range portalExpose.Spec.Relay.Targets {
 		args = append(args, "--relay", target.URL)

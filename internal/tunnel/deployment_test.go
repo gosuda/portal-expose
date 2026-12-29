@@ -8,6 +8,8 @@ import (
 )
 
 func TestBuildDeployment(t *testing.T) {
+	const testAppName = "test-app"
+
 	tests := []struct {
 		name             string
 		portalExpose     *portalv1alpha1.PortalExpose
@@ -19,12 +21,12 @@ func TestBuildDeployment(t *testing.T) {
 			name: "Default configuration",
 			portalExpose: &portalv1alpha1.PortalExpose{
 				ObjectMeta: metav1.ObjectMeta{
-					Name:      "test-app",
+					Name:      testAppName,
 					Namespace: "default",
 				},
 				Spec: portalv1alpha1.PortalExposeSpec{
 					App: portalv1alpha1.AppSpec{
-						Name:    "test-app",
+						Name:    testAppName,
 						Service: portalv1alpha1.ServiceRef{Name: "test-svc", Port: 80},
 					},
 					Relay: portalv1alpha1.RelaySpec{
@@ -47,12 +49,12 @@ func TestBuildDeployment(t *testing.T) {
 			name: "With TunnelClass",
 			portalExpose: &portalv1alpha1.PortalExpose{
 				ObjectMeta: metav1.ObjectMeta{
-					Name:      "test-app",
+					Name:      testAppName,
 					Namespace: "default",
 				},
 				Spec: portalv1alpha1.PortalExposeSpec{
 					App: portalv1alpha1.AppSpec{
-						Name:    "test-app",
+						Name:    testAppName,
 						Service: portalv1alpha1.ServiceRef{Name: "test-svc", Port: 80},
 					},
 					Relay: portalv1alpha1.RelaySpec{
