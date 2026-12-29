@@ -38,7 +38,7 @@ var _ = Describe("PortalExpose Controller", func() {
 
 		typeNamespacedName := types.NamespacedName{
 			Name:      resourceName,
-			Namespace: "default", // TODO(user):Modify as needed
+			Namespace: testNamespace, // TODO(user):Modify as needed
 		}
 		portalexpose := &portalv1alpha1.PortalExpose{}
 
@@ -49,7 +49,7 @@ var _ = Describe("PortalExpose Controller", func() {
 				resource := &portalv1alpha1.PortalExpose{
 					ObjectMeta: metav1.ObjectMeta{
 						Name:      resourceName,
-						Namespace: "default",
+						Namespace: testNamespace,
 					},
 					Spec: portalv1alpha1.PortalExposeSpec{
 						App: portalv1alpha1.AppSpec{

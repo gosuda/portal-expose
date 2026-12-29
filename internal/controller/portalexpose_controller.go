@@ -19,6 +19,7 @@ package controller
 import (
 	"context"
 	"fmt"
+	"time"
 
 	appsv1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
@@ -53,6 +54,8 @@ type PortalExposeReconciler struct {
 // +kubebuilder:rbac:groups="",resources=services,verbs=get;list;watch
 // +kubebuilder:rbac:groups="",resources=events,verbs=create;patch
 
+const reconcilePollInterval = time.Second
+
 // Reconcile is part of the main kubernetes reconciliation loop which aims to
 // move the current state of the cluster closer to the desired state.
 func (r *PortalExposeReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
@@ -84,7 +87,7 @@ func (r *PortalExposeReconciler) Reconcile(ctx context.Context, req ctrl.Request
 			return ctrl.Result{}, err
 		}
 		logger.Info("Added finalizer")
-		return ctrl.Result{Requeue: true}, nil
+		return ctrl.Result{RequeueAfter: reconcilePollInterval}, nil
 	}
 
 	// 3. Validate referenced Service exists
@@ -174,7 +177,7 @@ func (r *PortalExposeReconciler) Reconcile(ctx context.Context, req ctrl.Request
 			logger.Error(err, "Failed to update status")
 			return ctrl.Result{}, err
 		}
-		return ctrl.Result{Requeue: true}, nil // Requeue to check pod readiness
+		return ctrl.Result{RequeueAfter: reconcilePollInterval}, nil // Requeue to check pod readiness
 	} else if err != nil {
 		logger.Error(err, "Failed to get Deployment")
 		return ctrl.Result{}, err
@@ -198,7 +201,7 @@ func (r *PortalExposeReconciler) Reconcile(ctx context.Context, req ctrl.Request
 			logger.Error(err, "Failed to update status")
 			return ctrl.Result{}, err
 		}
-		return ctrl.Result{Requeue: true}, nil
+		return ctrl.Result{RequeueAfter: reconcilePollInterval}, nil
 	}
 
 	// 7. Update status from Deployment and emit events
@@ -358,7 +361,7 @@ func (r *PortalExposeReconciler) handleDeletion(ctx context.Context, portalExpos
 			return ctrl.Result{}, err
 		}
 		// Requeue to verify deletion
-		return ctrl.Result{Requeue: true}, nil
+		return ctrl.Result{RequeueAfter: reconcilePollInterval}, nil
 	}
 
 	// Deployment is deleted or doesn't exist, remove finalizer
